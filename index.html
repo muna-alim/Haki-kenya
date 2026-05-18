@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Haki — Kikagua cha Bili ya Kenya Power</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Epilogue:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --off-white: #f7f5f0;
+    --green: #006600;
+    --green-light: #e6f2e6;
+    --green-dark: #004400;
+    --red: #BB0000;
+    --red-light: #fdf0f0;
+    --ink: #111111;
+    --muted: #555555;
+    --subtle: #888888;
+    --border: #cccccc;
+    --border-light: #e5e5e5;
+    --yellow: #FFD700;
+  }
+
+  body {
+    font-family: 'Epilogue', sans-serif;
+    background: var(--off-white);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--black);
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 5px solid var(--red);
+    position: relative;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -9px;
+    left: 0; right: 0;
+    height: 4px;
+    background: var(--green);
+  }
+
+  .logo-block { display: flex; flex-direction: column; gap: 3px; }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 2.4rem;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .logo-sub-sw { font-size: 0.7rem; color: #aaa; font-family: 'Epilogue', sans-serif; font-weight: 400; }
+  .logo-sub-en { font-size: 0.6rem; color: #555; font-style: italic; font-family: 'Epilogue', sans-serif; }
+
+  /* REAL KENYAN FLAG */
+  .flag-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .flag-country { font-size: 0.58rem; color: #555; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'Space Mono', monospace; }
+
+  /* HERO */
+  .hero-band {
+    background: var(--green);
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-band::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--red);
+  }
+
+  .watermark {
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 13rem;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .hero-label {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title em { font-style: normal; color: var(--yellow); }
+
+  .hero-subtitle {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.45);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.8;
+    max-width: 520px;
+    font-weight: 400;
+  }
+
+  .hero-desc-en {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.38);
+    line-height: 1.65;
+    max-width: 520px;
+    margin-top: 0.6rem;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  /* MAIN */
+  main { max-width: 700px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+
+  /* TRUST BAR */
+  .trust-bar {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  .trust-item {
+    flex: 1;
+    padding: 0.85rem 0.65rem;
+    text-align: center;
+    border-right: 1px solid var(--border-light);
+  }
+
+  .trust-item:last-child { border-right: none; }
+
+  .trust-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.68rem; font-weight: 700;
+    margin: 0 auto 6px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .trust-text-sw { font-size: 0.68rem; font-weight: 600; color: var(--ink); line-height: 1.3; font-family: 'Epilogue', sans-serif; }
+  .trust-text-en { font-size: 0.58rem; color: var(--subtle); font-style: italic; margin-top: 1px; }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .card-accent { border-left: 4px solid var(--green); }
+
+  .card-header { margin-bottom: 1.1rem; }
+  .card-title-sw { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.05rem; color: var(--ink); line-height: 1.2; }
+  .card-title-en { font-size: 0.7rem; color: var(--subtle); font-style: italic; margin-top: 3px; font-weight: 300; }
+
+  /* INPUTS */
+  .bills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .bill-input-wrap { display: flex; flex-direction: column; gap: 3px; }
+  .bill-label-sw { font-size: 0.7rem; font-weight: 600; color: var(--muted); }
+  .bill-label-en { font-size: 0.58rem; color: var(--subtle); font-style: italic; }
+
+  input[type="number"] {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: 'Space Mono', monospace;
+    background: var(--off-white);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    -moz-appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus { border-color: var(--green); background: var(--white); box-shadow: 0 0 0 3px rgba(0,102,0,0.07); }
+
+  .current-input {
+    font-size: 1.3rem !important;
+    font-weight: 700 !important;
+    padding: 0.9rem 1rem !important;
+    background: var(--white) !important;
+    border: 2px solid var(--black) !important;
+  }
+
+  .current-input:focus { border-color: var(--green) !important; }
+
+  /* STATS */
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
+
+  .stat {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 0.75rem;
+    text-align: center;
+  }
+
+  .stat-val { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.2rem; color: var(--black); line-height: 1.1; }
+  .stat-val.big { font-size: 2.5rem; color: var(--red); }
+  .stat-lbl-sw { font-size: 0.68rem; font-weight: 600; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+  .stat-lbl-en { font-size: 0.58rem; color: var(--subtle); font-style: italic; }
+
+  /* FLAGS */
+  .flag { border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+  .flag.danger { background: var(--red-light); border: 2px solid var(--red); }
+  .flag.warning { background: #fff8ee; border: 2px solid #cc7700; }
+  .flag.safe { background: var(--green-light); border: 2px solid var(--green); }
+
+  .flag-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1rem; }
+
+  .flag-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 900;
+    flex-shrink: 0; margin-top: 2px;
+  }
+
+  .flag.danger .flag-icon { background: var(--red); color: white; }
+  .flag.warning .flag-icon { background: #cc7700; color: white; }
+  .flag.safe .flag-icon { background: var(--green); color: white; }
+
+  .flag-titles { display: flex; flex-direction: column; gap: 3px; }
+  .flag-title-sw { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.05rem; line-height: 1.2; }
+  .flag.danger .flag-title-sw { color: var(--red); }
+  .flag.warning .flag-title-sw { color: #8B4500; }
+  .flag.safe .flag-title-sw { color: var(--green-dark); }
+  .flag-title-en { font-size: 0.72rem; color: var(--subtle); font-style: italic; font-weight: 300; }
+
+  .flag-body { display: flex; flex-direction: column; gap: 0.85rem; }
+  .flag-block-sw { font-size: 0.92rem; color: var(--ink); line-height: 1.75; }
+  .flag-block-sw strong { font-weight: 700; }
+  .flag-block-en { font-size: 0.75rem; color: var(--subtle); font-style: italic; line-height: 1.65; padding-top: 0.6rem; border-top: 1px solid rgba(0,0,0,0.07); font-weight: 300; }
+  .flag-block-en strong { font-weight: 500; font-style: normal; }
+
+  /* LETTER */
+  .letter-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+
+  .letter-toolbar {
+    background: var(--black);
+    padding: 1rem 1.25rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px;
+  }
+
+  .letter-toolbar-titles { display: flex; flex-direction: column; gap: 2px; }
+  .letter-toolbar-sw { font-family: 'Playfair Display', serif; font-weight: 700; font-style: italic; font-size: 0.95rem; color: var(--white); }
+  .letter-toolbar-en { font-size: 0.65rem; color: #666; font-style: italic; }
+
+  .btn-group { display: flex; gap: 6px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 0.5rem 1rem; border-radius: 6px;
+    font-size: 0.75rem; font-family: 'Space Mono', monospace;
+    cursor: pointer; border: none; transition: all 0.15s;
+  }
+
+  .btn-primary { background: var(--green); color: var(--white); }
+  .btn-primary:hover { background: var(--green-dark); }
+  .btn-outline { background: transparent; color: var(--white); border: 1px solid #444; }
+  .btn-outline:hover { background: #1a1a1a; }
+
+  .letter-body {
+    padding: 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 2;
+    color: var(--ink);
+    white-space: pre-wrap;
+    max-height: 420px;
+    overflow-y: auto;
+    background: #fdfdfa;
+  }
+
+  .hidden { display: none; }
+
+  /* LEGAL FOOTER with hii ni muhimu annotation */
+  .legal-footer {
+    background: var(--black);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-top: 1.5rem;
+    border-top: 4px solid var(--green);
+    border-bottom: 4px solid var(--red);
+    position: relative;
+  }
+
+  .legal-footer-header { margin-bottom: 1.25rem; }
+  .legal-footer-sw { font-family: 'Playfair Display', serif; font-weight: 900; font-style: italic; font-size: 1.3rem; color: var(--white); }
+  .legal-footer-en { font-size: 0.65rem; color: #555; font-style: italic; margin-top: 2px; }
+
+  .legal-items { position: relative; }
+
+  .legal-item { display: flex; gap: 12px; margin-bottom: 1.1rem; align-items: flex-start; position: relative; }
+  .legal-num { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--red); flex-shrink: 0; font-weight: 700; padding-top: 2px; }
+  .legal-text-sw { font-size: 0.82rem; color: #ccc; line-height: 1.65; }
+  .legal-text-sw strong { color: var(--white); font-weight: 600; }
+  .legal-text-en { font-size: 0.68rem; color: #555; font-style: italic; margin-top: 3px; line-height: 1.5; }
+
+  /* HII NI MUHIMU annotation */
+  .muhimu-wrap {
+    position: relative;
+    margin-top: 1.5rem;
+    padding: 1rem 1rem 1rem 1.25rem;
+    border: 1.5px dashed #333;
+    border-radius: 8px;
+    background: rgba(187,0,0,0.06);
+  }
+
+  .muhimu-star {
+    position: absolute;
+    top: -14px;
+    left: 16px;
+    background: var(--red);
+    color: white;
+    font-size: 0.62rem;
+    font-family: 'Space Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .muhimu-text {
+    font-size: 0.82rem;
+    color: #bbb;
+    line-height: 1.7;
+    font-style: italic;
+    font-family: 'Epilogue', sans-serif;
+  }
+
+  .muhimu-text strong { color: var(--white); font-style: normal; font-weight: 600; }
+
+  .muhimu-signature {
+    font-size: 0.68rem;
+    color: #555;
+    margin-top: 0.5rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* SVG star inline */
+  .star-svg { display: inline-block; vertical-align: middle; margin-right: 2px; }
+
+  .contact-bar {
+    margin-top: 1.25rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid #1a1a1a;
+    display: flex; flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .contact-item { font-size: 0.7rem; color: #555; font-family: 'Space Mono', monospace; }
+  .contact-item strong { color: #888; }
+
+  @media (max-width: 520px) {
+    .bills-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .trust-bar { flex-wrap: wrap; }
+    .trust-item { flex: 1 1 45%; border-bottom: 1px solid var(--border-light); }
+    header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-block">
+    <div class="logo">Haki</div>
+    <div class="logo-sub-sw">Zana ya Haki ya Umeme • Kenya</div>
+    <div class="logo-sub-en">Electricity Rights Tool — Free, always</div>
+  </div>
+
+  <div class="flag-wrap">
+    <!-- Real Kenyan flag SVG with Maasai shield -->
+    <svg width="72" height="44" viewBox="0 0 72 44" xmlns="http://www.w3.org/2000/svg" style="border-radius:3px; box-shadow: 0 2px 8px rgba(0,0,0,0.5);">
+      <!-- Black stripe top -->
+      <rect x="0" y="0" width="72" height="14.6" fill="#000000"/>
+      <!-- Red stripe middle -->
+      <rect x="0" y="14.6" width="72" height="14.8" fill="#BB0000"/>
+      <!-- Green stripe bottom -->
+      <rect x="0" y="29.4" width="72" height="14.6" fill="#006600"/>
+      <!-- White thin borders between stripes -->
+      <rect x="0" y="13.6" width="72" height="2" fill="#FFFFFF"/>
+      <rect x="0" y="28.4" width="72" height="2" fill="#FFFFFF"/>
+      <!-- Maasai Shield -->
+      <g transform="translate(36, 22)">
+        <!-- Shield body -->
+        <path d="M0,-11 C5,-11 8,-7 8,0 C8,7 5,11 0,13 C-5,11 -8,7 -8,0 C-8,-7 -5,-11 0,-11 Z" fill="#FFFFFF" stroke="#AA0000" stroke-width="0.8"/>
+        <!-- Shield inner pattern top black -->
+        <path d="M0,-10 C3,-10 6,-7 6,-1 L0,-1 L0,-10 Z" fill="#000000"/>
+        <path d="M0,-10 C-3,-10 -6,-7 -6,-1 L0,-1 L0,-10 Z" fill="#000000"/>
+        <!-- Shield inner pattern bottom red -->
+        <path d="M0,12 C3,10 6,6 6,0 L0,0 L0,12 Z" fill="#AA0000"/>
+        <path d="M0,12 C-3,10 -6,6 -6,0 L0,0 L0,12 Z" fill="#AA0000"/>
+        <!-- Center white band -->
+        <rect x="-6" y="-1" width="12" height="2" fill="#FFFFFF"/>
+        <!-- Spears -->
+        <line x1="0" y1="-13" x2="0" y2="15" stroke="#FFFFFF" stroke-width="1.2"/>
+        <polygon points="0,-14 1,-11 -1,-11" fill="#FFFFFF"/>
+        <polygon points="0,16 1,13 -1,13" fill="#FFFFFF"/>
+      </g>
+    </svg>
+    <div class="flag-country">Kenya</div>
+  </div>
+</header>
+
+<div class="hero-band">
+  <div class="watermark">Haki</div>
+  <div class="hero-inner">
+    <div class="hero-label">★ Inalindwa na Sheria ya Kenya</div>
+    <h1 class="hero-title">Bili yako ya umeme<br>ni <em>sahihi kweli?</em></h1>
+    <p class="hero-subtitle">Is your electricity bill actually correct?</p>
+    <p class="hero-desc">Kenya Power wamekiri kwamba wasomaji wa mita wakati mwingine husomea nambari za uongo — na kusababisha bili kubwa bila onyo. Weka historia ya bili yako na Haki itakuambia ukweli, na itaandika barua yako ya kupinga moja kwa moja.</p>
+    <p class="hero-desc-en">Kenya Power has admitted meter readers forge readings — causing shock bills. Enter your history and Haki tells you the truth, then writes your legal dispute letter automatically.</p>
+  </div>
+</div>
+
+<main>
+
+  <div class="trust-bar">
+    <div class="trust-item">
+      <div class="trust-icon">46</div>
+      <div class="trust-text-sw">Katiba ya Kenya</div>
+      <div class="trust-text-en">Constitution Art. 46</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">§</div>
+      <div class="trust-text-sw">Sheria ya Nishati 2019</div>
+      <div class="trust-text-en">Energy Act 2019</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">⚖</div>
+      <div class="trust-text-sw">Uamuzi wa Mahakama</div>
+      <div class="trust-text-en">Tribunal Ruling 2025</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">✓</div>
+      <div class="trust-text-sw">Bure Kabisa</div>
+      <div class="trust-text-en">Completely Free</div>
+    </div>
+  </div>
+
+  <div class="card card-accent">
+    <div class="card-header">
+      <div class="card-title-sw">Bili zako 6 za mwisho (KES)</div>
+      <div class="card-title-en">Your last 6 electricity bills in Kenyan Shillings</div>
+    </div>
+    <div class="bills-grid" id="historyGrid"></div>
+  </div>
+
+  <div class="card card-accent">
+    <div class="card-header">
+      <div class="card-title-sw">Bili ya sasa unayotaka kupinga (KES)</div>
+      <div class="card-title-en">The current bill you want to dispute</div>
+    </div>
+    <div class="bill-input-wrap">
+      <span class="bill-label-sw">Weka kiasi cha bili yako ya sasa</span>
+      <span class="bill-label-en">Enter the amount on your current bill</span>
+      <input type="number" id="currentBill" class="current-input" placeholder="mfano / e.g. 48000" oninput="analyze()" />
+    </div>
+  </div>
+
+  <div id="results" class="hidden">
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-val" id="statAvg">—</div>
+        <div class="stat-lbl-sw">Wastani wa bili</div>
+        <div class="stat-lbl-en">Average monthly bill</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="statCurrent">—</div>
+        <div class="stat-lbl-sw">Bili ya sasa</div>
+        <div class="stat-lbl-en">Current bill</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val big" id="statMultiple">—</div>
+        <div class="stat-lbl-sw">Mara zaidi ya wastani</div>
+        <div class="stat-lbl-en">Times higher than average</div>
+      </div>
+    </div>
+
+    <div id="flagBox"></div>
+
+    <div id="letterCard" class="letter-card hidden">
+      <div class="letter-toolbar">
+        <div class="letter-toolbar-titles">
+          <span class="letter-toolbar-sw">Barua ya Vita yako — Tayari</span>
+          <span class="letter-toolbar-en">Your dispute letter — ready to send</span>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-outline" onclick="copyLetter()">Nakili</button>
+          <button class="btn btn-primary" onclick="downloadLetter()">Pakua Barua ya Vita →</button>
+        </div>
+      </div>
+      <div class="letter-body" id="letterBody"></div>
+    </div>
+  </div>
+
+  <!-- LEGAL FOOTER with hii ni muhimu -->
+  <div class="legal-footer">
+    <div class="legal-footer-header">
+      <div class="legal-footer-sw">Msingi wa Kisheria</div>
+      <div class="legal-footer-en">The legal foundation behind every dispute letter Haki generates</div>
+    </div>
+
+    <div class="legal-items">
+      <div class="legal-item">
+        <span class="legal-num">01</span>
+        <div>
+          <div class="legal-text-sw"><strong>Kifungu 46, Katiba ya Kenya</strong> — Watumiaji wana haki ya bidhaa na huduma za ubora unaostahili, habari, na ulinzi dhidi ya biashara zisizo za haki.</div>
+          <div class="legal-text-en">Article 46, Constitution of Kenya — Consumers have the right to goods and services of reasonable quality, to information, and to protection from unfair trade practices.</div>
+        </div>
+      </div>
+
+      <div class="legal-item">
+        <span class="legal-num">02</span>
+        <div>
+          <div class="legal-text-sw"><strong>Sehemu 145(2), Sheria ya Nishati 2019</strong> — Kenya Power inalazimika kisheria kuhakikisha usomaji sahihi wa mita, bili wazi, na ukusanyaji wa mapato unaowajibika.</div>
+          <div class="legal-text-en">Section 145(2), Energy Act 2019 — Kenya Power must ensure accurate metering, transparent billing, and responsible revenue collection.</div>
+        </div>
+      </div>
+
+      <div class="legal-item">
+        <span class="legal-num">03</span>
+        <div>
+          <div class="legal-text-sw"><strong>Derek Seton dhidi ya Kenya Power [EPA/E039/2024] [2025]</strong> — Mahakama iliamua kwamba bili zinazotokana na makosa ya wasomaji wa mita si halali na hazilazimishwi kulipwa. Kukata umeme kwa bili inayopingwa ni kinyume cha sheria.</div>
+          <div class="legal-text-en">Derek Seton v Kenya Power — The Tribunal ruled that bills from meter reader errors are illegitimate and not payable. Disconnection over disputed bills is unlawful.</div>
+        </div>
+      </div>
+
+      <!-- HII NI MUHIMU annotation -->
+      <div class="muhimu-wrap">
+        <div class="muhimu-star">
+          <svg class="star-svg" width="10" height="10" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="5,0 6.2,3.8 10,3.8 7,6.1 8.1,10 5,7.6 1.9,10 3,6.1 0,3.8 3.8,3.8" fill="white"/>
+          </svg>
+          hii ni muhimu sana
+        </div>
+        <p class="muhimu-text">
+          Kenya Power <strong>wenyewe</strong> walikiri hili hadharani. Tarehe 7 Aprili 2026, Mwenyekiti wa Bodi Joy Mdivo alisema kwenye redio kwamba wasomaji wa mita husomea nambari za uongo — na mfumo unalipa yote kwa mwezi mmoja. Hii si dai letu. Hii ni maneno yao wenyewe. Kwa hivyo barua yako ya kupinga ina nguvu za kisheria — si lalamiko tu, bali madai halisi yanayoungwa mkono na Katiba, Sheria ya Nishati, na uamuzi wa Mahakama ya 2025.
+        </p>
+        <div class="muhimu-text" style="margin-top:0.5rem; font-size:0.72rem; color:#444; border-top: 1px solid #222; padding-top:0.5rem; font-style:normal;">
+          <em style="color:#555;">This is not just a complaint tool. Every letter generated cites real law, a real tribunal ruling, and Kenya Power's own public admission. You have more power than you think.</em>
+        </div>
+        <div class="muhimu-signature">— haki-kenya.netlify.app</div>
+      </div>
+
+    </div>
+
+    <div class="contact-bar">
+      <span class="contact-item"><strong>EPRA (bure):</strong> 0800 723 409</span>
+      <span class="contact-item"><strong>Kenya Power:</strong> 0703 070 707</span>
+      <span class="contact-item"><strong>EPRA:</strong> info@epra.go.ke</span>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const monthsSW = ['Mwezi 1 (wa zamani)','Mwezi 2','Mwezi 3','Mwezi 4','Mwezi 5','Mwezi 6 (wa hivi karibuni)'];
+const monthsEN = ['Month 1 (oldest)','Month 2','Month 3','Month 4','Month 5','Month 6 (latest)'];
+const grid = document.getElementById('historyGrid');
+
+monthsSW.forEach((m, i) => {
+  const wrap = document.createElement('div');
+  wrap.className = 'bill-input-wrap';
+  wrap.innerHTML = `<span class="bill-label-sw">${m}</span><span class="bill-label-en">${monthsEN[i]}</span><input type="number" id="h${i}" placeholder="mfano ${7000 + i*400}" oninput="analyze()" />`;
+  grid.appendChild(wrap);
+});
+
+function getHistory() {
+  return [0,1,2,3,4,5].map(i => parseFloat(document.getElementById('h'+i).value)).filter(v => !isNaN(v) && v > 0);
+}
+
+function fmt(n) { return 'KES ' + Math.round(n).toLocaleString('en-KE'); }
+
+function analyze() {
+  const hist = getHistory();
+  const current = parseFloat(document.getElementById('currentBill').value);
+  const results = document.getElementById('results');
+  if (hist.length < 2 || isNaN(current) || current <= 0) { results.classList.add('hidden'); return; }
+  results.classList.remove('hidden');
+
+  const avg = hist.reduce((a,b) => a+b, 0) / hist.length;
+  const multiple = current / avg;
+
+  document.getElementById('statAvg').textContent = fmt(avg);
+  document.getElementById('statCurrent').textContent = fmt(current);
+  const multEl = document.getElementById('statMultiple');
+  multEl.textContent = multiple.toFixed(1) + 'x';
+  multEl.className = multiple >= 1.5 ? 'stat-val big' : 'stat-val';
+
+  const flagBox = document.getElementById('flagBox');
+  const letterCard = document.getElementById('letterCard');
+
+  if (multiple >= 2) {
+    flagBox.innerHTML = `<div class="flag danger">
+      <div class="flag-header">
+        <div class="flag-icon">!</div>
+        <div class="flag-titles">
+          <div class="flag-title-sw">Kasoro kubwa — una haki ya kupinga bili hii</div>
+          <div class="flag-title-en">Major anomaly — strong legal grounds to dispute</div>
+        </div>
+      </div>
+      <div class="flag-body">
+        <div class="flag-block-sw">Bili yako ya sasa ya <strong>${fmt(current)}</strong> ni mara <strong>${multiple.toFixed(1)}</strong> zaidi ya wastani wako wa <strong>${fmt(avg)}</strong>. Hii ni kasoro kubwa inayoendana na tatizo ambalo Kenya Power wenyewe walikiri. Kulingana na uamuzi wa Mahakama ya Derek Seton, bili hii huenda si halali na hailazimiki kulipwa. Barua yako ya kupinga iko tayari hapa chini.</div>
+        <div class="flag-block-en">Your bill of <strong>${fmt(current)}</strong> is <strong>${multiple.toFixed(1)}x</strong> your average of <strong>${fmt(avg)}</strong>. This matches Kenya Power's own admitted pattern. Under the Derek Seton ruling, this bill may be illegitimate and not due for payment.</div>
+      </div>
+    </div>`;
+    letterCard.classList.remove('hidden');
+    document.getElementById('letterBody').textContent = generateLetter(avg, current, multiple, hist, 'major');
+
+  } else if (multiple >= 1.5) {
+    flagBox.innerHTML = `<div class="flag warning">
+      <div class="flag-header">
+        <div class="flag-icon">?</div>
+        <div class="flag-titles">
+          <div class="flag-title-sw">Ongezeko la kutia shaka — bili hii inastahili kuhoji</div>
+          <div class="flag-title-en">Suspicious spike — worth questioning</div>
+        </div>
+      </div>
+      <div class="flag-body">
+        <div class="flag-block-sw">Bili yako ya sasa ya <strong>${fmt(current)}</strong> ni mara <strong>${multiple.toFixed(1)}</strong> zaidi ya wastani wako wa <strong>${fmt(avg)}</strong>. Hii ni ongezeko la kutia shaka. Wasiliana na Kenya Power kwa <strong>0703 070 707</strong> kuomba ukaguzi wa mita, au fungua malalamiko na EPRA kwa <strong>0800 723 409</strong> (bure). Barua ya kupinga iko tayari hapa chini.</div>
+        <div class="flag-block-en">Your bill of <strong>${fmt(current)}</strong> is <strong>${multiple.toFixed(1)}x</strong> your average of <strong>${fmt(avg)}</strong>. Call Kenya Power on <strong>0703 070 707</strong> to request a meter inspection, or file with EPRA on <strong>0800 723 409</strong> (free).</div>
+      </div>
+    </div>`;
+    letterCard.classList.remove('hidden');
+    document.getElementById('letterBody').textContent = generateLetter(avg, current, multiple, hist, 'warning');
+
+  } else {
+    flagBox.innerHTML = `<div class="flag safe">
+      <div class="flag-header">
+        <div class="flag-icon">✓</div>
+        <div class="flag-titles">
+          <div class="flag-title-sw">Bili inaonekana ya kawaida</div>
+          <div class="flag-title-en">Bill appears normal</div>
+        </div>
+      </div>
+      <div class="flag-body">
+        <div class="flag-block-sw">Bili yako ya sasa ya <strong>${fmt(current)}</strong> ni mara <strong>${multiple.toFixed(1)}</strong> zaidi ya wastani wako wa <strong>${fmt(avg)}</strong>. Hii haionyeshi kasoro. Ikiwa bado unaamini kuna kosa, wasiliana na Kenya Power kwa <strong>0703 070 707</strong> au EPRA kwa <strong>0800 723 409</strong> (bure).</div>
+        <div class="flag-block-en">Your bill of <strong>${fmt(current)}</strong> is <strong>${multiple.toFixed(1)}x</strong> your average of <strong>${fmt(avg)}</strong>. This does not appear anomalous. If you still believe there is an error, contact Kenya Power on <strong>0703 070 707</strong> or EPRA on <strong>0800 723 409</strong> (free).</div>
+      </div>
+    </div>`;
+    letterCard.classList.add('hidden');
+  }
+}
+
+function generateLetter(avg, current, multiple, hist, level) {
+  const today = new Date().toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' });
+  const levelTag = level === 'major' ? 'KASORO KUBWA / MAJOR ANOMALY' : 'ONGEZEKO LA KUTIA SHAKA / SUSPICIOUS SPIKE';
+  return `${today}
+
+Meneja wa Mahusiano ya Wateja / Customer Relations Manager
+Kenya Power and Lighting Company Limited
+Stima Plaza, Kolobot Road
+P.O. Box 30099 – 00100, Nairobi
+
+NAKALA / CC:
+Mkurugenzi Mkuu / Director General
+Energy & Petroleum Regulatory Authority (EPRA)
+P.O. Box 42681 – 00100, Nairobi
+info@epra.go.ke | 0800 723 409 (bure/free)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RE: KUPINGA RASMI BILI YA UMEME ISIYOLINGANA
+    FORMAL DISPUTE OF ANOMALOUS ELECTRICITY BILL
+    [${levelTag}]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ndugu / Dear Sir/Madam,
+
+Naandika rasmi kupinga bili ya umeme iliyotolewa kwa akaunti yangu
+ambayo ninaamini si sahihi na inakiuka haki zangu kama mtumiaji
+chini ya sheria ya Kenya.
+
+I write to formally dispute an electricity bill which I believe to
+be inaccurate and in violation of my consumer rights under Kenyan law.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SEHEMU 1: HISTORIA YA BILI / BILLING HISTORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+${hist.map((v,i) => `  Mwezi/Month ${i+1}: KES ${Math.round(v).toLocaleString('en-KE')}`).join('\n')}
+
+  Wastani / Average : KES ${Math.round(avg).toLocaleString('en-KE')}
+  Bili inayopingwa  : KES ${Math.round(current).toLocaleString('en-KE')}
+  Uwiano / Ratio    : ${multiple.toFixed(1)}x zaidi ya wastani / above average
+
+Hakuna mabadiliko ya familia yangu, vifaa, au matumizi ya umeme
+ambayo yangeweza kuelezea ongezeko hili.
+
+There has been no change in my household, appliances, or electricity
+usage that could account for this increase.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SEHEMU 2: UKIRI WA KENYA POWER WENYEWE
+         KENYA POWER'S OWN PUBLIC ADMISSION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tarehe 7 Aprili 2026, Mwenyekiti wa Bodi ya Kenya Power Joy Mdivo
+alikiri hadharani kwenye Radio Generation kwamba wasomaji wa mita
+wakati mwingine husomea nambari za uongo, na kwamba mfumo unalipisha
+malimbikizo yote kwa wakati mmoja. Bili yangu inaendana kabisa na
+muundo huu.
+
+On April 7, 2026, Kenya Power Board Chairperson Joy Mdivo publicly
+admitted on Radio Generation that meter readers have been forging
+readings, and that the system auto-corrects by dumping all accumulated
+charges onto a single bill. My bill matches this exact pattern.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SEHEMU 3: MSINGI WA KISHERIA / LEGAL BASIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. KIFUNGU 46, KATIBA YA KENYA / ARTICLE 46, CONSTITUTION OF KENYA
+   Watumiaji wana haki ya bidhaa na huduma za ubora, habari, na
+   ulinzi dhidi ya biashara zisizo za haki.
+   Consumers have the right to goods and services of reasonable
+   quality, information, and protection against unfair trade practices.
+
+2. SEHEMU 145(2), SHERIA YA NISHATI 2019 / SECTION 145(2), ENERGY ACT 2019
+   Kenya Power inalazimika kisheria kuhakikisha usomaji sahihi wa
+   mita, bili wazi, na ukusanyaji wa mapato unaowajibika.
+   Kenya Power must ensure accurate metering, transparent billing,
+   and responsible revenue collection.
+
+3. DEREK SETON dhidi ya KENYA POWER [EPA/E039/2024] [2025]
+   Mahakama ya Nishati na Mafuta iliamua kwamba bili iliyotokana
+   na makosa ya wasomaji wa mita HAIKUWA HALALI na HAILAZIMISHWI
+   KULIPWA. Kukata umeme kwa bili inayopingwa ni KINYUME CHA SHERIA.
+
+   The Energy and Petroleum Tribunal held that a bill arising from
+   meter reading anomalies was ILLEGITIMATE and NOT DUE FOR PAYMENT.
+   Disconnection over a disputed bill is UNLAWFUL.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SEHEMU 4: MADAI RASMI / FORMAL DEMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+(a) Fanya ukaguzi wa haraka wa kimwili wa mita yangu na msomaji
+    aliyethibitishwa na kutamkwa jina.
+    Conduct an immediate physical inspection by a verified meter reader.
+
+(b) Toa upatanisho kamili wa maandishi wa historia ya bili yote.
+    Provide a full written billing history reconciliation.
+
+(c) SIMAMISHA MARA MOJA kukata umeme au faini yoyote.
+    IMMEDIATELY SUSPEND any disconnection or late payment penalty.
+
+(d) Toa bili iliyosahihishwa inayoonyenga matumizi yangu halisi.
+    Issue a corrected bill reflecting my actual consumption.
+
+Ninatarajia jibu kamili la maandishi ndani ya siku 14.
+Ikiwa suala hili halitashughulikiwa, nitafungua malalamiko rasmi
+kwa EPRA na kukata rufaa kwa Mahakama ya Nishati na Mafuta.
+
+I expect a full written response within 14 days. Should this remain
+unresolved, I will file a formal complaint with EPRA and appeal to
+the Energy and Petroleum Tribunal pursuant to the Energy Act 2019.
+
+Wako kwa uaminifu / Yours faithfully,
+
+_______________________________
+Jina Kamili / Full Name     :
+Nambari ya Akaunti / Account:
+Nambari ya Mita / Meter No  :
+Anwani / Address            :
+Simu / Phone                :
+Barua Pepe / Email          :
+Tarehe / Date               :
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Nakala kwa / Copies to:
+- EPRA: info@epra.go.ke | 0800 723 409 (bure/free)
+- CEO, Kenya Power
+- Faili Binafsi / Personal File
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Imetolewa na / Generated by: haki-kenya.netlify.app
+Zana hii ni bure kwa Wakenya wote.
+This tool is free for all Kenyans.`;
+}
+
+function copyLetter() {
+  const text = document.getElementById('letterBody').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = event.target;
+    const orig = btn.textContent;
+    btn.textContent = 'Imenakiliwa! ✓';
+    setTimeout(() => btn.textContent = orig, 2000);
+  });
+}
+
+function downloadLetter() {
+  const text = document.getElementById('letterBody').textContent;
+  const blob = new Blob([text], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'haki-barua-ya-vita.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
